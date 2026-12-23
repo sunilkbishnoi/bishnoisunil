@@ -6,7 +6,7 @@
 **Date:** 23 December 2026  
 **Production deploy:** not performed  
 **Host treated as current production:** Vercel  
-**Follow-up:** independent review fixes applied on the same branch
+**Follow-up:** independent review fixes and owner decisions applied on the same branch
 
 This report covers all 47 findings from `SECURITY_AND_BUG_AUDIT_REPORT.md`. No certificates, courses, projects, internship claims, or contact details were invented. Where verified replacement content did not exist, the existing verified text was kept and the gap is recorded for the owner.
 
@@ -14,9 +14,9 @@ This report covers all 47 findings from `SECURITY_AND_BUG_AUDIT_REPORT.md`. No c
 
 | Status | Count |
 |---|---|
-| Fixed | 32 |
+| Fixed | 34 |
 | Requires Owner Action | 8 |
-| Not Applicable | 7 |
+| Not Applicable | 5 |
 | Pending / In Progress | 0 |
 | **Total** | **47** |
 
@@ -31,11 +31,11 @@ This report covers all 47 findings from `SECURITY_AND_BUG_AUDIT_REPORT.md`. No c
 | SEC-05 | GitHub Pages HTTPS not enforced | Requires Owner Action | Repository cannot change Pages settings. See remaining-issues report. | none |
 | SEC-06 | Privacy policy omitted processors | Fixed | Policy now describes contact-form fields, host/CDN request data, Webflow form handling, Vercel hosting, and possible Cloudflare processing. | `privacy-policy.html` |
 | SEC-07 | Public PDF exposed phone number and scores | Fixed | Removed `Resume.pdf` from the repository and pointed the About resume link at the existing HTML resume. A replacement PDF, if wanted, needs owner-supplied content. | `assets-global.website-files.com/Resume.pdf` deleted, `about.html` |
-| SEC-08 | Branches unprotected | Requires Owner Action | Branch protection is a GitHub setting, not a repository file. | none |
+| SEC-08 | Branches unprotected | Requires Owner Action | The owner approved branch protection, but this integration received HTTP 403 when reading or updating `main` protection. Protection was not enabled. | none |
 | SEC-09 | Fonts/icons loaded from Webflow CDNs | Fixed | Downloaded the font and icon files referenced by the stylesheet and rewrote CSS URLs to local paths. | `assets-global.website-files.com/fonts/*`, `assets-global.website-files.com/css/webflow.css` |
 | SEC-10 | `target="_blank"` without noopener | Fixed | External new-tab links now include `rel="noopener noreferrer"`. | HTML pages |
 | SEC-11 | Wildcard CORS on live HTML | Requires Owner Action | `vercel.json` does not add ACAO. The live Vercel/Cloudflare response may still emit `Access-Control-Allow-Origin: *` until hosting behavior is confirmed after deploy. | `vercel.json` |
-| SEC-12 | Dependabot disabled | Requires Owner Action | Enabling Dependabot alerts is a repository security setting. This static repo has no package manifest. | none |
+| SEC-12 | Dependabot disabled | Requires Owner Action | The owner approved Dependabot alerts and security updates, but this integration received HTTP 403 when enabling them. They were not enabled. | none |
 | SEC-13 | SVG favicon declared as ICO | Fixed | Favicon links now use the local SVG with `type="image/svg+xml"`. Broken remote Webflow favicon URLs were removed. | HTML pages |
 | SEC-14 | No form CAPTCHA or rate limit | Requires Owner Action | No first-party form backend or CAPTCHA credential exists. None was invented. | none |
 | SEC-15 | Stale `data-wf-domain` | Fixed | Updated the attribute to `www.sunilbishnoi.in`, the current public hostname. | Webflow HTML pages |
@@ -43,13 +43,13 @@ This report covers all 47 findings from `SECURITY_AND_BUG_AUDIT_REPORT.md`. No c
 | BUG-02 | Content hidden until Webflow JS runs | Fixed | Page wrapper starts visible. `visibility.css` forces key content to remain visible if interaction JS does not finish. Local no-JS browser check confirmed homepage and contact content remained visible. | HTML pages, `assets-global.website-files.com/css/visibility.css` |
 | BUG-03 | Missing viewport tags | Fixed | Added viewport meta tags to the Webflow pages. Standalone pages already had them. | Webflow HTML pages |
 | BUG-04 | Broken `/contact` and `contact.HTML` links | Fixed | Internal links now use `contact.html`. `/contact` still has no rewrite; pages no longer link to it. | HTML pages |
-| BUG-05 | Missing course images | Requires Owner Action | Broken `course2.png` and `course3.png` references were removed. Course titles already on the homepage remain. Replacement images must be supplied by the owner. | `index.html`, `course.html` |
+| BUG-05 | Missing course images | Requires Owner Action | Broken `course2.png` and `course3.png` references were removed. The owner decided to leave the text-only cards. No images were invented. | `index.html`, `course.html` |
 | BUG-06 | Missing certificate fragment IDs | Fixed | Homepage certificate cards that pointed at missing `#CERTIFICATE2` / `#CERTIFICATE3` now link to `certificate.html`. Listing cards use real destinations or local certificate images. | `index.html`, `certificate.html` |
 | BUG-07 | Invalid/nested HTML forms | Fixed | Removed unused Ecommerce cart markup that left an unclosed cart form. HTML validation no longer reports nested-form errors. | Webflow HTML pages |
 | BUG-08 | Duplicate HTML IDs | Fixed | Listing cards now have unique IDs. Parser check of `id` attributes found no duplicates. | listing pages and remediated HTML |
 | BUG-09 | Contact fields lacked labels | Fixed | Added visible labels for Name, Email, Subject, and Message. | `contact.html`, `index.html` |
 | BUG-10 | Icon links and menu button lacked names | Fixed | Social links have `aria-label`. Menu button has `role="button"`, `aria-label`, and `aria-expanded`. | HTML pages, `site.js` |
-| BUG-11 | Resume/About/home inconsistency | Requires Owner Action | About now links to the existing HTML resume instead of the outdated PDF. Conflicting internship statements were left unchanged because choosing one would require owner confirmation. | `about.html` |
+| BUG-11 | Resume/About/home inconsistency | Fixed | The owner chose the existing IOCL Gujarat Refinery wording. The HTML resume internship entry now uses that wording. iSecurify-specific role text, dates, and bullets were removed rather than rewritten into new IOCL details. | `about.html`, `assets-global.website-files.com/resume.html` |
 | BUG-12 | Home marked current on every page | Fixed | `aria-current="page"` is set only for the current page. | HTML pages |
 | BUG-13 | Privacy/Terms titled as Home | Fixed | Titles are now `Privacy Policy - Sunil Bishnoi` and `Terms and Conditions - Sunil Bishnoi`. | `privacy-policy.html`, `terms.html` |
 | BUG-14 | README did not match repo | Fixed | README now documents the static site, local server, Vercel hosting, and canonical URL. | `README.md` |
@@ -58,7 +58,7 @@ This report covers all 47 findings from `SECURITY_AND_BUG_AUDIT_REPORT.md`. No c
 | BUG-17 | photo.html full-size link | Fixed | Extracted the embedded portrait to `portrait.png` and linked the image and full-size URL to that file. Removed the data-URI fetch script. | `photo.html`, `assets-global.website-files.com/portrait.png` |
 | BUG-18 | Unused publicly accessible files | Fixed | Removed the unused outdated PDF and unused original CSS/JS copies. `photo.html` remains public and is documented for the owner. | deleted unused files |
 | BUG-19 | Inconsistent footers | Fixed | Footers now share one link set, including Courses, Projects, Privacy, Terms, and Resume. | Webflow HTML pages |
-| BUG-20 | Stale GitHub Pages deployment | Requires Owner Action | Pages rebuild/disable is a hosting setting. No DNS or Pages setting was changed. | none |
+| BUG-20 | Stale GitHub Pages deployment | Requires Owner Action | The owner kept Vercel as production and asked that GitHub Pages stay enabled. Pages HTTPS enforcement is still off. No DNS or Pages setting was changed. | none |
 | BUG-21 | Fragile `../` asset paths | Fixed | Root pages now use `assets-global.website-files.com/...` without `../`. | HTML pages |
 | BUG-22 | Non-descriptive alt text | Fixed | Replaced template alt text such as `Img` and `project-2` with descriptions based on existing page content. | HTML pages |
 | BUG-23 | About tool cards pointed at generic GitHub | Fixed | GitHub tool cards now use `https://github.com/sunilkbishnoi`. Duplicate tool cards were removed. Other tool cards still point at the vendor sites already named on the page. | `about.html` |
@@ -67,8 +67,8 @@ This report covers all 47 findings from `SECURITY_AND_BUG_AUDIT_REPORT.md`. No c
 | INFO-01 | No backend/auth/database/payments | Not Applicable | No such systems exist to remediate. | none |
 | INFO-02 | No hardcoded secrets confirmed | Not Applicable | Rechecked with Gitleaks after remediation: no leaks found. | none |
 | INFO-03 | Scanner false positives | Not Applicable | No code change required. | none |
-| INFO-04 | Dual hosting Vercel + GitHub Pages | Requires Owner Action | Owner should choose one production host. No DNS or Pages setting was changed. | none |
-| INFO-05 | No repository license | Requires Owner Action | License choice belongs to the owner. | none |
+| INFO-04 | Dual hosting Vercel + GitHub Pages | Requires Owner Action | The owner decided Vercel remains the current production host and GitHub Pages stays enabled. No DNS or hosting change was made. | none |
+| INFO-05 | No repository license | Fixed | The owner chose Apache License 2.0. The official license text is in `LICENSE`. | `LICENSE` |
 | INFO-06 | html5validator CSS limits on photo.html | Not Applicable | Remaining validator messages are modern CSS properties the bundled checker does not recognize. | none |
 | INFO-07 | jQuery 3.5.1 had no confirmed CVE in the audit sources | Not Applicable | jQuery is now served locally with the previously verified SRI hash. | `jquery-3.5.1.min.js` |
 
@@ -86,6 +86,7 @@ This report covers all 47 findings from `SECURITY_AND_BUG_AUDIT_REPORT.md`. No c
 - `assets-global.website-files.com/portrait.png`
 - `SECURITY_AND_BUG_REMEDIATION_REPORT.md`
 - `REMAINING_ISSUES_AND_MANUAL_ACTIONS.md`
+- `LICENSE`
 
 ### Updated
 - `404.html`, `about.html`, `certificate.html`, `contact.html`, `course.html`, `index.html`, `photo.html`, `privacy-policy.html`, `project.html`, `terms.html`
@@ -163,20 +164,20 @@ These fixes are in `security-remediation` only. The live Vercel site is unchange
 ## Issues that require owner personal information or approval
 
 - Course images for Introduction to Networking and Cybersecurity for Everyone (BUG-05)
-- Which internship statement is current: About/home still mention IOCL Gujarat Refinery; the HTML resume mentions iSecurify (BUG-11)
+- Internship wording is now the existing IOCL Gujarat Refinery text. No further internship decision is open.
 - Whether a new public PDF resume should be published (SEC-07)
 - Whether `photo.html` should stay publicly reachable (BUG-18)
-- License choice (INFO-05)
+- License is Apache 2.0.
 - CAPTCHA or form-backend credentials if the owner wants abuse protection or no-JS form delivery (SEC-01 residual, SEC-14)
 
 ## Remaining security risks
 
 - Live production still serves the old site until this branch is reviewed and deployed.
 - Contact delivery still depends on the existing Webflow form handler when JavaScript runs. Without JavaScript, POST no longer leaks data into the URL, but the static host does not store the message. The page tells the visitor to email instead.
-- Webflow runtime may still request Webflow badge assets from CloudFront. The badge is hidden by existing CSS, but the runtime is not fully self-contained.
+- The Webflow badge handler now returns immediately, so the hidden badge images are not requested.
 - CSP allows `'unsafe-inline'` because the Webflow export still uses inline styles and a small inline startup script.
 - `photo.html` remains publicly reachable if the URL is known.
-- Internship copy is still inconsistent across pages.
+- Internship copy now uses the existing IOCL Gujarat Refinery wording.
 
 See `REMAINING_ISSUES_AND_MANUAL_ACTIONS.md` for the exact owner steps.
 
@@ -207,10 +208,18 @@ The owner asked for the confirmed in-repository findings from the independent re
 
 ### Still unchanged by instruction
 
-- Internship copy was not reconciled.
-- Missing course images were not invented.
+- Missing course images were not invented. The text-only cards remain.
 - No new contact-form backend or CAPTCHA was added.
 - Both forms still use POST and the existing Webflow handler.
 - The old `Resume.pdf` was not restored.
 - Git history was not rewritten.
 - Production hosting, DNS, and GitHub Pages settings were not changed.
+- Branch protection and Dependabot were not changed because the GitHub write APIs returned HTTP 403.
+
+## Owner decisions applied on 23 December 2026
+
+- Internship wording: the HTML resume now uses the existing IOCL Gujarat Refinery wording from the portfolio. No new internship dates, roles, or duties were added.
+- License: Apache License 2.0 added as `LICENSE`.
+- Course images: left as text-only cards. No images were invented.
+- Hosting: Vercel remains the current production host. GitHub Pages was not disabled. DNS and production hosting were not changed.
+- Branch protection and Dependabot: the owner approved both, but the GitHub integration returned HTTP 403 for the write APIs. Neither setting was changed. The repository has one collaborator, `sunilkbishnoi`. If protection is enabled later, requiring a review may lock that owner out of merging their own pull request, because GitHub does not let an author approve their own PR.

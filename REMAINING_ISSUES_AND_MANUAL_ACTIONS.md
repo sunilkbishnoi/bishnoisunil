@@ -1,6 +1,6 @@
 # REMAINING ISSUES AND MANUAL ACTIONS
 
-These items were not fully closed in the repository because they need an owner decision, personal content, or an external account/hosting change. No DNS, domain, GitHub Pages, branch-protection, or Dependabot account settings were changed.
+These items were not fully closed because they need an owner decision, personal content, a deploy, or a GitHub setting this integration could not change. No DNS, domain, GitHub Pages, or production hosting changes were made. The owner approved branch protection and Dependabot, but those writes returned HTTP 403.
 
 ## SEC-05 — Enable HTTPS on GitHub Pages or stop using Pages
 
@@ -10,18 +10,21 @@ GitHub Pages still has HTTPS enforcement disabled, and `https://sunilkbishnoi.gi
 
 Manual step:
 1. In GitHub, open **Settings → Pages**.
-2. If Vercel is the only intended host, disable GitHub Pages.
-3. If Pages must remain, enable **Enforce HTTPS** and confirm the custom domain serves HTTPS only.
+2. The owner decided not to disable GitHub Pages and to keep Vercel as the production host.
+3. Enable **Enforce HTTPS** on Pages and confirm the custom domain serves HTTPS only.
 
 ## SEC-08 — Protect the main branch
 
 **Status:** Requires Owner Action
 
+The owner approved branch protection. This integration cannot change it: GitHub returned HTTP 403 for both reading and updating `main` protection. The repository currently has one collaborator, `sunilkbishnoi`.
+
 Manual step:
 1. In GitHub, open **Settings → Branches**.
 2. Add a protection rule for `main`.
-3. Require pull requests and at least one review before merge.
+3. Require pull requests.
 4. Block force-push and deletion.
+5. Require at least one review only if another reviewer can approve. The sole collaborator cannot approve their own pull request, so a required review can lock the owner out of merging.
 
 ## SEC-11 — Confirm wildcard CORS after deploy
 
@@ -37,10 +40,13 @@ Manual step:
 
 **Status:** Requires Owner Action
 
+The owner approved Dependabot alerts and Dependabot security updates. This integration cannot enable them: GitHub returned HTTP 403 for the vulnerability-alerts and automated-security-fixes APIs.
+
 Manual step:
 1. In GitHub, open **Settings → Code security**.
-2. Enable Dependabot alerts and, if desired, Dependabot security updates.
-3. This repository has no npm/PyPI manifest, so alerts will mainly matter if workflows or vendored libraries are later tracked.
+2. Enable Dependabot alerts.
+3. Enable Dependabot security updates.
+4. This repository has no npm/PyPI manifest, so alerts will mainly matter if workflows or vendored libraries are later tracked.
 
 ## SEC-14 — Decide on form abuse protection
 
@@ -88,22 +94,20 @@ Manual step:
 
 **Status:** Requires Owner Action
 
-`course2.png` and `course3.png` are still absent. Broken image tags were removed. The course titles already present on the homepage remain.
+The owner decided not to invent course images. The text-only cards remain.
 
 Manual step:
-1. Provide the real images for **Introduction to Networking** and **Cybersecurity for Everyone**.
-2. Add them as `assets-global.website-files.com/course2.png` and `course3.png`, or tell the maintainer the correct existing filenames.
+1. Provide the real images for **Introduction to Networking** and **Cybersecurity for Everyone** if those cards should show images.
+2. Add them as `assets-global.website-files.com/course2.png` and `course3.png`, or provide the correct existing filenames.
 
-## BUG-11 — Confirm current internship and public resume
+## BUG-11 residual — Public PDF resume
 
 **Status:** Requires Owner Action
 
-About and the homepage description still mention an IOCL Gujarat Refinery internship. The HTML resume mentions a cybersecurity internship at iSecurify from June 2026. Those statements were not rewritten.
+Internship wording is now the existing IOCL Gujarat Refinery text on the homepage, About page, and HTML resume. The old PDF remains unpublished.
 
 Manual step:
-1. Confirm which internship text is current.
-2. Update About, homepage, and resume so they match.
-3. If a downloadable PDF is required, supply a current PDF that contains only the personal details you want public. The previous PDF was removed from this branch because it exposed a phone number and academic scores.
+1. If a downloadable PDF is required, supply a current PDF that contains only the personal details you want public. Do not restore the previous PDF without reviewing its contents.
 
 ## BUG-16 residual — Further image compression
 
@@ -124,27 +128,22 @@ Manual step:
 1. Decide whether `/photo.html` should stay public.
 2. If not, remove or unpublish that page.
 
-## BUG-20 / INFO-04 — Choose one production host
+## BUG-20 / INFO-04 — GitHub Pages remains enabled
 
 **Status:** Requires Owner Action
 
-Vercel currently serves the public site. GitHub Pages is still enabled and its last recorded Pages build was older than current `main`.
+The owner decided that Vercel remains the current production host and that GitHub Pages must not be disabled. Pages HTTPS enforcement is still off, and Pages previously redirected to HTTP.
 
 Manual step:
-1. Keep Vercel as production, or intentionally switch hosts.
-2. If Pages is unused, disable it.
-3. If Pages remains, rebuild it from the intended branch after merge.
-4. Do not change DNS until you decide the canonical host.
+1. Leave Vercel as the production host.
+2. If GitHub Pages stays enabled, enable **Enforce HTTPS** on Pages so the github.io URL does not redirect through HTTP.
+3. Do not change DNS unless the owner later chooses a different host.
 
-## INFO-05 — Choose a license
+## INFO-05 — License
 
-**Status:** Requires Owner Action
+**Status:** Fixed
 
-The repository has no license file.
-
-Manual step:
-1. Choose a license, or explicitly decide the repository should remain unlicensed.
-2. Add the license file only after that decision.
+Apache License 2.0 is in `LICENSE`. No further license decision is open.
 
 ## Residual runtime notes
 
