@@ -62,6 +62,17 @@ Manual step:
 1. Decide whether email-only fallback is enough.
 2. If visitors without JavaScript must be able to submit the form, provide a real form backend or confirm that a native POST to the existing Webflow form endpoint is acceptable.
 
+## HSTS and CSP after the independent review
+
+**Status:** Fixed in the repository; production confirmation still requires an approved deploy
+
+`vercel.json` now sends `Strict-Transport-Security: max-age=63072000` without `includeSubDomains` or `preload`. CSP `font-src` allows local fonts and `data:` so the embedded Webflow icon font is not blocked. The Webflow badge request was removed rather than allowing CloudFront images.
+
+Manual step:
+1. After an approved merge and deploy, confirm the live HSTS header still has no `preload` or `includeSubDomains`.
+2. Confirm the live CSP matches `vercel.json` and that pages load without CSP violations.
+3. Do not submit the domain to the browser HSTS preload list unless you later decide to do that separately.
+
 ## SEC-02 residual — Deploy header configuration
 
 **Status:** Requires Owner Action
@@ -137,6 +148,6 @@ Manual step:
 
 ## Residual runtime notes
 
-- After deploy, confirm contact-form submissions still reach the existing Webflow form inbox.
-- Webflow JS may still request hidden badge images from CloudFront. If you want zero third-party requests, the Webflow runtime would need a further owner-approved change.
+- After deploy, confirm contact-form submissions still reach the existing Webflow form inbox. This follow-up intercepted the Webflow POST locally and did not deliver a message.
 - CSP currently allows `'unsafe-inline'` because the exported pages still use inline styles and a small inline startup script.
+- The independent review items for HSTS preload, CSP font/badge violations, mobile menu ARIA, homepage alt text, the Coursera link, and the photo favicon were fixed in the repository. They still need the owner to review and deploy.

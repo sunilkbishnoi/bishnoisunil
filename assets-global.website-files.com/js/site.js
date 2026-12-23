@@ -16,9 +16,12 @@
       menuButton.setAttribute("aria-expanded", expanded ? "true" : "false");
       menuButton.setAttribute("aria-label", expanded ? "Close menu" : "Open menu");
     };
-    menuButton.addEventListener("click", function () {
-      window.setTimeout(syncExpanded, 0);
-    });
+    var observer = new MutationObserver(syncExpanded);
+    observer.observe(menuButton, { attributes: true, attributeFilter: ["class"] });
+    var nav = menuButton.closest(".w-nav");
+    if (nav) {
+      observer.observe(nav, { attributes: true, attributeFilter: ["class"] });
+    }
     syncExpanded();
   }
 })();

@@ -5,7 +5,8 @@
 **Base:** `main` at `72cc31c88a0d67ede04e069074b3b863a79fca00`  
 **Date:** 23 December 2026  
 **Production deploy:** not performed  
-**Host treated as current production:** Vercel
+**Host treated as current production:** Vercel  
+**Follow-up:** independent review fixes applied on the same branch
 
 This report covers all 47 findings from `SECURITY_AND_BUG_AUDIT_REPORT.md`. No certificates, courses, projects, internship claims, or contact details were invented. Where verified replacement content did not exist, the existing verified text was kept and the gap is recorded for the owner.
 
@@ -178,3 +179,38 @@ These fixes are in `security-remediation` only. The live Vercel site is unchange
 - Internship copy is still inconsistent across pages.
 
 See `REMAINING_ISSUES_AND_MANUAL_ACTIONS.md` for the exact owner steps.
+
+## Independent review follow-up
+
+The owner asked for the confirmed in-repository findings from the independent review of PR #11 to be fixed. These changes do not invent internship details, course images, a form backend, or a replacement PDF.
+
+| Review item | Status | Change | Verification |
+|---|---|---|---|
+| HSTS included `preload` and `includeSubDomains` | Fixed | `Strict-Transport-Security` is now `max-age=63072000` only. The domain was not submitted for browser preload. | Local header server returned `Strict-Transport-Security: max-age=63072000` with neither `preload` nor `includeSubDomains`. |
+| CSP blocked the embedded Webflow icon font | Fixed | Added `data:` to `font-src` only. `img-src` was not widened to third-party hosts. | Headless Chrome loaded every page with the `vercel.json` headers and recorded no CSP violations. |
+| Webflow runtime requested hidden CloudFront badge images | Fixed | `webflow.js` brand `ready` handler now returns immediately, so the badge and its two CloudFront images are not requested. | Chrome recorded zero third-party requests and zero `.w-webflow-badge` elements on every checked page. |
+| Mobile menu ARIA state did not update | Fixed | `site.js` now uses a `MutationObserver` on the menu button and nav class list. | At 390×844: closed `aria-expanded="false"` / `Open menu`; open `aria-expanded="true"` / `Close menu`; closed again `false` / `Open menu`. |
+| Generic homepage image alt text | Fixed | Alts now use the adjacent existing titles. | Browser read: `Tools of the Trade: Linux and SQL certificate`, `Java Object-Oriented Programming certificate`, `Basics of Python course from Cambridge International, UK certificate`, `Terminal-based Portfolio`, `Hand gesture mouse control`. |
+| Homepage Coursera certificate link | Fixed | Homepage certificate 1 now opens the same Coursera URL in a new tab with `rel="noopener noreferrer"`, matching the certificate listing page. | Browser read `target="_blank"` and `rel="noopener noreferrer"`. |
+| `photo.html` requested missing `/favicon.ico` | Fixed | Added a local favicon link to the existing `SK.svg`. | Photo page load recorded no failed requests. `SK.svg` returned 200. |
+
+### Follow-up verification results
+
+| Check | Result |
+|---|---|
+| `node --check` on `site.js`, `webflow.js`, `jquery-3.5.1.min.js` | All succeeded |
+| Internal local `href`/`src`/`srcset` check | 334 checked, 0 missing |
+| CSP against all pages with injected `vercel.json` headers | 11 pages returned 200; 0 CSP console violations; 0 failed requests; 0 third-party requests |
+| Mobile menu open and close | ARIA state matched the actual open class in both directions |
+| HSTS | `max-age=63072000` only |
+| Contact form | Still `method="post"` with no `action`. Local intercepted submit issued one POST to `https://webflow.com/api/v1/form/622fbc5a718ac3417fcd3d75` with a body. The request was aborted locally and was not delivered. Page URL query stayed empty. |
+
+### Still unchanged by instruction
+
+- Internship copy was not reconciled.
+- Missing course images were not invented.
+- No new contact-form backend or CAPTCHA was added.
+- Both forms still use POST and the existing Webflow handler.
+- The old `Resume.pdf` was not restored.
+- Git history was not rewritten.
+- Production hosting, DNS, and GitHub Pages settings were not changed.
