@@ -90,15 +90,16 @@ Manual step:
 2. Deploy through the existing Vercel project.
 3. Confirm the live response includes CSP, HSTS, `X-Content-Type-Options`, `Referrer-Policy`, and frame protection, and that the site still loads.
 
-## BUG-05 — Supply missing course images
+## BUG-05 — Course images
 
-**Status:** Requires Owner Action
+**Status:** Fixed
 
-The owner decided not to invent course images. The text-only cards remain.
+The owner supplied generated illustrations for the two missing course cards. They are decorative course artwork, not official certificates.
 
-Manual step:
-1. Provide the real images for **Introduction to Networking** and **Cybersecurity for Everyone** if those cards should show images.
-2. Add them as `assets-global.website-files.com/course2.png` and `course3.png`, or provide the correct existing filenames.
+- `assets-global.website-files.com/course2.png` is used for **Introduction to Networking**.
+- `assets-global.website-files.com/course3.png` is used for **Cybersecurity for Everyone**.
+
+The homepage and Courses page now reference those files. Course titles, dates, and descriptions were not changed. No further course-image action is required unless the owner later wants different artwork.
 
 ## BUG-11 residual — Public PDF resume
 
@@ -150,3 +151,4 @@ Apache License 2.0 is in `LICENSE`. No further license decision is open.
 - After deploy, confirm contact-form submissions still reach the existing Webflow form inbox. This follow-up intercepted the Webflow POST locally and did not deliver a message.
 - CSP currently allows `'unsafe-inline'` because the exported pages still use inline styles and a small inline startup script.
 - The independent review items for HSTS preload, CSP font/badge violations, mobile menu ARIA, homepage alt text, the Coursera link, and the photo favicon were fixed in the repository. They still need the owner to review and deploy.
+- The two missing course images are now the owner-supplied generated illustrations. They are decorative artwork, not official certificates.

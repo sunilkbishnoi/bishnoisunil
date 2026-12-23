@@ -14,8 +14,8 @@ This report covers all 47 findings from `SECURITY_AND_BUG_AUDIT_REPORT.md`. No c
 
 | Status | Count |
 |---|---|
-| Fixed | 34 |
-| Requires Owner Action | 8 |
+| Fixed | 35 |
+| Requires Owner Action | 7 |
 | Not Applicable | 5 |
 | Pending / In Progress | 0 |
 | **Total** | **47** |
@@ -43,7 +43,7 @@ This report covers all 47 findings from `SECURITY_AND_BUG_AUDIT_REPORT.md`. No c
 | BUG-02 | Content hidden until Webflow JS runs | Fixed | Page wrapper starts visible. `visibility.css` forces key content to remain visible if interaction JS does not finish. Local no-JS browser check confirmed homepage and contact content remained visible. | HTML pages, `assets-global.website-files.com/css/visibility.css` |
 | BUG-03 | Missing viewport tags | Fixed | Added viewport meta tags to the Webflow pages. Standalone pages already had them. | Webflow HTML pages |
 | BUG-04 | Broken `/contact` and `contact.HTML` links | Fixed | Internal links now use `contact.html`. `/contact` still has no rewrite; pages no longer link to it. | HTML pages |
-| BUG-05 | Missing course images | Requires Owner Action | Broken `course2.png` and `course3.png` references were removed. The owner decided to leave the text-only cards. No images were invented. | `index.html`, `course.html` |
+| BUG-05 | Missing course images | Fixed | The owner supplied generated illustrations for the two missing course cards. `course2.png` and `course3.png` were added and referenced from the homepage and Courses page. Course titles, dates, and descriptions were left unchanged. These images are decorative course artwork, not official certificates. | `index.html`, `course.html`, `assets-global.website-files.com/course2.png`, `assets-global.website-files.com/course3.png` |
 | BUG-06 | Missing certificate fragment IDs | Fixed | Homepage certificate cards that pointed at missing `#CERTIFICATE2` / `#CERTIFICATE3` now link to `certificate.html`. Listing cards use real destinations or local certificate images. | `index.html`, `certificate.html` |
 | BUG-07 | Invalid/nested HTML forms | Fixed | Removed unused Ecommerce cart markup that left an unclosed cart form. HTML validation no longer reports nested-form errors. | Webflow HTML pages |
 | BUG-08 | Duplicate HTML IDs | Fixed | Listing cards now have unique IDs. Parser check of `id` attributes found no duplicates. | listing pages and remediated HTML |
@@ -87,6 +87,8 @@ This report covers all 47 findings from `SECURITY_AND_BUG_AUDIT_REPORT.md`. No c
 - `SECURITY_AND_BUG_REMEDIATION_REPORT.md`
 - `REMAINING_ISSUES_AND_MANUAL_ACTIONS.md`
 - `LICENSE`
+- `assets-global.website-files.com/course2.png`
+- `assets-global.website-files.com/course3.png`
 
 ### Updated
 - `404.html`, `about.html`, `certificate.html`, `contact.html`, `course.html`, `index.html`, `photo.html`, `privacy-policy.html`, `project.html`, `terms.html`
@@ -109,7 +111,7 @@ Local server: `python3 -m http.server 8765` from the repository root. Production
 | Duplicate IDs | HTML parser over every HTML file | No duplicate `id` attributes |
 | Internal links and images | Resolved every local `href`/`src`/`srcset` | 333 local references checked, 0 missing |
 | Local HTTP | GET of pages, CSS, JS, portrait, course1 | All returned 200 |
-| Broken old paths | GET `/contact`, `/contact.HTML`, `/assets-global.website-files.com/Resume.pdf`, `course2.png` | 404, as expected after link repair and PDF removal |
+| Broken old paths | GET `/contact`, `/contact.HTML`, `/assets-global.website-files.com/Resume.pdf` | 404, as expected after link repair and PDF removal |
 | CSS/JS loading | Local GET plus browser check | `webflow.css`, `visibility.css`, jQuery, `webflow.js`, and `site.js` returned 200. Browser confirmed Space Grotesk and dark theme applied |
 | jQuery SRI | SHA-256 of vendored jQuery | `9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=` matches the HTML integrity attribute |
 | Forms | Markup inspection and local POST | Contact and home forms are `method="post"`. Local POST to `/contact.html` returned 501 from `http.server`, and no form fields were placed in a query string. The form was not submitted to Webflow |
@@ -163,7 +165,7 @@ These fixes are in `security-remediation` only. The live Vercel site is unchange
 
 ## Issues that require owner personal information or approval
 
-- Course images for Introduction to Networking and Cybersecurity for Everyone (BUG-05)
+- Course images are now the owner-supplied generated illustrations. No further course-image decision is open.
 - Internship wording is now the existing IOCL Gujarat Refinery text. No further internship decision is open.
 - Whether a new public PDF resume should be published (SEC-07)
 - Whether `photo.html` should stay publicly reachable (BUG-18)
@@ -208,7 +210,7 @@ The owner asked for the confirmed in-repository findings from the independent re
 
 ### Still unchanged by instruction
 
-- Missing course images were not invented. The text-only cards remain.
+- Course titles, dates, and descriptions were not changed.
 - No new contact-form backend or CAPTCHA was added.
 - Both forms still use POST and the existing Webflow handler.
 - The old `Resume.pdf` was not restored.
@@ -220,6 +222,17 @@ The owner asked for the confirmed in-repository findings from the independent re
 
 - Internship wording: the HTML resume now uses the existing IOCL Gujarat Refinery wording from the portfolio. No new internship dates, roles, or duties were added.
 - License: Apache License 2.0 added as `LICENSE`.
-- Course images: left as text-only cards. No images were invented.
+- Course images: the owner later supplied generated illustrations for Introduction to Networking and Cybersecurity for Everyone. Those files were added as decorative course artwork, not official certificates.
 - Hosting: Vercel remains the current production host. GitHub Pages was not disabled. DNS and production hosting were not changed.
 - Branch protection and Dependabot: the owner approved both, but the GitHub integration returned HTTP 403 for the write APIs. Neither setting was changed. The repository has one collaborator, `sunilkbishnoi`. If protection is enabled later, requiring a review may lock that owner out of merging their own pull request, because GitHub does not let an author approve their own PR.
+
+## Course illustration follow-up
+
+The owner supplied generated illustrations for the two course cards that previously had no images. These files are decorative course artwork, not official certificates.
+
+| Check | Result |
+|---|---|
+| `course.html` cards | Introduction to Networking loaded `course2.png` at 1152×864. Cybersecurity for Everyone loaded `course3.png` at 1152×864. Titles, dates, and descriptions were unchanged. |
+| Homepage slider | Both restored course images loaded with the existing course text. |
+| Local image references | 344 local `href`/`src`/`srcset` references checked, 0 missing. |
+| HTTP | `course2.png` and `course3.png` returned 200 as `image/png`. |
