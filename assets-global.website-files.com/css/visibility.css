@@ -1,0 +1,23 @@
+/* Keep content readable even if Webflow interaction JS fails after w-mod-js is set. */
+.page-wrapper,
+.utility-page-content,
+.w-slider,
+.w-condition-invisible,
+[data-w-id] {
+  opacity: 1 !important;
+}
+
+html.w-mod-js:not(.w-mod-ix) [data-w-id],
+html:not(.w-mod-ix) [data-w-id],
+html:not(.w-mod-ix) .page-wrapper,
+html:not(.w-mod-ix) .w-slider {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 8px;
+  color: #f5f5f5;
+  font-size: 0.95rem;
+}
