@@ -21,3 +21,24 @@ html:not(.w-mod-ix) .w-slider {
   color: #f5f5f5;
   font-size: 0.95rem;
 }
+
+/* Keep homepage headings and actions aligned, then stack on small screens. */
+html[data-wf-page="622fbc5a718ac342cecd3d78"] .section > .container-default > .grid-2-columns:is(.mg-bottom-48px, .mg-bottom-64px, .title-and-cards) {
+  align-items: center;
+  column-gap: clamp(24px, 4vw, 56px);
+}
+html[data-wf-page="622fbc5a718ac342cecd3d78"] .section > .container-default > [class="grid-2-columns"] {
+  align-items: start;
+}
+@media (max-width: 767px) {
+  html[data-wf-page="622fbc5a718ac342cecd3d78"] .section > .container-default > .grid-2-columns:is(.mg-bottom-48px, .mg-bottom-64px, .title-and-cards, [class="grid-2-columns"]) {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 24px;
+  }
+  html[data-wf-page="622fbc5a718ac342cecd3d78"] .section > .container-default > .grid-2-columns:is(.mg-bottom-48px, .mg-bottom-64px, .title-and-cards, [class="grid-2-columns"]) > * {
+    grid-column: 1 !important;
+    grid-row: auto !important;
+    justify-self: start !important;
+    max-width: 100%;
+  }
+}
