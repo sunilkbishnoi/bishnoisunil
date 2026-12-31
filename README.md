@@ -23,6 +23,8 @@ The site presents cybersecurity and networking background, certificates, courses
 - Vendored jQuery 3.5.1 and the Webflow front-end runtime
 - Hosted on Vercel
 
+See [remaining deployment and owner checks](REMAINING_ISSUES_AND_MANUAL_ACTIONS.md) before publishing changes.
+
 ## Run locally
 
 This project does not use npm. From the repository root:
